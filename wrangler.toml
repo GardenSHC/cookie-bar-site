@@ -1,0 +1,10 @@
+# Cloudflare Pages settings for The Cookie Bar website.
+# The site's files live in ./site. The database below stores email sign-ups and contact messages.
+name = "cookie-bar-site"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cookiebar"
+database_id = "d42d4b36-9b0f-402c-8a14-4e5079fe5fa1"

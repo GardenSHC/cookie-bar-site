@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="The Cookie Bar makes custom printed cookies in Lakewood, NJ for simchas, corporate events, birthdays and gifts. Kosher pareve. Local pickup and delivery.">
+<title>The Cookie Bar | Custom Printed Cookies in Lakewood, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: white page, black wording, the logo's terracotta and peach in big round cookie shapes; depth from hard offset shadows, tilt and things you can tap. */
+  --ink:#111111; --terra:#AF5E4B; --terra-deep:#8C4334; --peach:#F8AF9E; --blush:#FDEEE9; --paper:#FFFFFF; --line:#EFD8D1;
+  --font:'Nunito','Avenir Next','Helvetica Neue',Arial,sans-serif;
+  --script:'Dancing Script','Brush Script MT',cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;overflow-x:hidden;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--terra-deep)}
+p{margin:0}
+h1,h2,h3{font-family:var(--font);margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:900;letter-spacing:.005em;text-transform:uppercase;color:var(--terra)}
+h2{font-size:clamp(23px,3.2vw,34px);line-height:1.12;font-weight:900;letter-spacing:.005em;text-transform:uppercase;color:var(--terra)}
+h3{font-size:clamp(19px,2.2vw,23px);line-height:1.2;font-weight:800}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-deep)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.lead{font-size:clamp(18px,2.1vw,21px);max-width:34em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{outline:none;min-height:60vh}
+main>*{animation:pin .35s ease both}
+@keyframes pin{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);transition:box-shadow .2s}
+.top.scrolled{box-shadow:0 12px 24px -20px rgba(0,0,0,.5)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:block;flex:none}
+.logo img{height:42px;width:auto}
+.menu-btn{display:none;width:48px;height:48px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;place-items:center;padding:0}
+#nav{display:flex;align-items:center;gap:4px 20px}
+#nav a{position:relative;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:12px 2px;white-space:nowrap}
+#nav a:hover{color:var(--terra-deep)}
+#nav a[aria-current="page"]{color:var(--terra-deep);font-weight:700}
+#nav a[aria-current="page"]::after{content:"";position:absolute;left:2px;right:2px;bottom:6px;height:3px;border-radius:2px;background:var(--terra)}
+@media (max-width:1060px){
+  .menu-btn{display:grid}
+  #nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 18px;background:#fff;box-shadow:0 22px 30px -20px rgba(0,0,0,.45)}
+  #nav.open{display:flex}
+  #nav a{font-size:19px;padding:14px 4px;border-bottom:1px solid var(--line)}
+  #nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:3px;text-underline-offset:7px}
+  #nav a[aria-current="page"]::after{display:none}
+}
+
+/* buttons, cards */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:2px solid var(--ink);border-radius:999px;background:var(--terra);color:#fff;font-family:inherit;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--peach)}
+.tilt{transition:transform .25s ease;will-change:transform}
+.round-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.round-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+
+/* home: hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(30px,5vw,60px)}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:36px 48px;align-items:center}
+.hero h1{font-size:clamp(29px,4.9vw,52px)}
+.hero .big{margin-top:16px;max-width:26em;font-size:clamp(20px,2.6vw,25px);font-weight:700;line-height:1.3}
+.hero .copy{display:grid;gap:12px;margin-top:14px;max-width:36em}
+.hero .btns{margin-top:26px}
+.cookie-stage{justify-self:center;width:min(76vw,370px);text-align:center}
+.cookie-btn{display:block;width:100%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.cookie-btn:active{transform:scale(.96) rotate(-2deg)}
+.cookie-btn svg{display:block;width:100%;height:auto;overflow:visible}
+#cookieG{transform-box:fill-box;transform-origin:center}
+.cookie-hint{margin-top:8px;font-size:17px;font-weight:700}
+@media (max-width:820px){.hero-in{grid-template-columns:1fr}}
+
+/* home: photo reel */
+.reel-sec{padding:6px 0 clamp(36px,6vw,68px)}
+.reel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.reel-nav{display:flex;gap:10px}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(20px,calc(50vw - 560px)) 36px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel-card{flex:0 0 min(64vw,280px);aspect-ratio:4/5;scroll-snap-align:center;padding:0;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--blush);cursor:zoom-in;box-shadow:7px 7px 0 var(--peach)}
+.reel-card img{width:100%;height:100%;object-fit:cover}
+
+/* home: quote and reviews; closing band used on inner pages */
+.quote{padding:clamp(18px,3vw,36px) 0 0}
+.quote blockquote{margin:0 auto;padding:.15em .3em .25em;text-align:center;text-wrap:balance;font-family:var(--script);font-weight:700;font-size:clamp(36px,6.2vw,62px);line-height:1.15;color:var(--terra)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .quote blockquote{background:linear-gradient(90deg,#8C4334 5%,#AF5E4B 45%,#DB7560 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+.review{padding:clamp(44px,6vw,80px) 0}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start;margin-top:24px}
+.rcol{display:grid;gap:24px}
+.rcard{margin:0;padding:22px 24px}
+.rcard blockquote{margin:0;font-size:18px;line-height:1.45;font-weight:500}
+.rcard figcaption{margin-top:12px;font-weight:700;color:var(--terra-deep)}
+.cta{background:var(--terra);color:#fff;padding:clamp(40px,6vw,72px) 0;text-align:center}
+.cta h2{color:#fff}
+.cta p{margin:12px auto 0;max-width:30em;font-size:19px;font-weight:500}
+.cta .btns{justify-content:center;margin-top:24px}
+
+/* page heads, grids, galleries */
+.phead{padding:clamp(28px,5vw,60px) 0 clamp(20px,3vw,32px)}
+.phead.tight{padding-bottom:0}
+.phead.tight+.act{padding-top:clamp(14px,2vw,22px)}
+.phead .lead{margin-top:14px}
+.phead .kicker{margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px;color:var(--ink);font-weight:700;text-decoration:none}
+.back:hover{color:var(--terra-deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:clamp(14px,2.4vw,24px);padding-bottom:clamp(52px,7vw,92px)}
+.tile{position:relative;display:block;aspect-ratio:1;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--blush);box-shadow:6px 6px 0 var(--peach);color:var(--ink);text-decoration:none}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:hover img{transform:scale(1.07)}
+.tile-label{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;padding:8px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;line-height:1.2}
+.tile-label b{font-family:var(--font);font-weight:800;font-size:clamp(15px,2vw,19px)}
+.tile-label span{font-size:13px;color:#444}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:clamp(10px,1.8vw,18px);padding-bottom:clamp(52px,7vw,92px)}
+.thumb{aspect-ratio:1;padding:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--blush);cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.thumb:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:6px 6px 0 var(--peach)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+
+/* activities */
+.act{padding:clamp(32px,5vw,60px) 0}
+.act.tint{background:var(--blush)}
+.act-in{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:start}
+.act.tint .act-media{order:2}
+.act-photo{aspect-ratio:4/3;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;box-shadow:8px 8px 0 var(--terra)}
+.act-photo img{width:100%;height:100%;object-fit:cover}
+.act-num{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-deep)}
+.act h2{margin:4px 0 12px}
+.pad{display:inline-flex;flex-direction:column;gap:12px;max-width:100%;margin-top:22px;padding:16px;background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--peach)}
+.pad-title{font-weight:700;font-size:17px;line-height:1.25}
+.pad canvas{display:block;width:min(300px,100%);aspect-ratio:1;border-radius:18px;background:var(--blush);touch-action:none;cursor:crosshair}
+.pad-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.sw{width:44px;height:44px;padding:6px;border:0;border-radius:50%;background:none;cursor:pointer}
+.sw i{display:block;width:100%;height:100%;border-radius:50%;border:2px solid var(--ink)}
+.sw[aria-pressed="true"] i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.mini{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.mini:hover{background:var(--peach)}
+@media (max-width:820px){.act-in{grid-template-columns:1fr}.act.tint .act-media{order:0}}
+
+/* edible prints */
+.sec-h{padding:clamp(24px,4vw,44px) 0 18px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+.pcard{display:flex;flex-direction:column;gap:14px;padding:24px}
+.pcard .name{font-family:var(--font);font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+.pcard .amt{font-family:var(--font);font-weight:900;font-size:54px;line-height:.9;color:var(--terra)}
+.pcard ul,.know{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pcard li,.know li{display:flex;align-items:flex-start;gap:10px}
+.pcard li::before,.know li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border:2px solid var(--ink);border-radius:50%;background:var(--peach)}
+.pcard .ask{margin-top:auto;padding-top:6px;font-weight:700}
+.know-box{margin-top:32px;padding:24px}
+.bulk{margin:32px 0 clamp(52px,7vw,92px);padding:clamp(24px,4vw,40px);border:2px solid var(--ink);border-radius:24px;background:var(--terra);color:#fff;box-shadow:8px 8px 0 var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.bulk h2{color:#fff}
+.bulk p{margin-top:10px;font-size:19px;font-weight:500;max-width:30em}
+
+/* contact */
+.contact-in{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;align-items:start;padding-bottom:clamp(52px,7vw,92px)}
+.contact-copy p+p{margin-top:10px}
+.reach{display:grid;gap:14px;margin-top:24px}
+.reach a{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:5px 5px 0 var(--peach);transition:transform .12s,box-shadow .12s;overflow-wrap:anywhere}
+.reach a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--peach)}
+.reach small{display:block;font-weight:400;font-size:14px;color:#444}
+.reach svg{flex:none;color:var(--terra)}
+.form{display:grid;gap:16px;padding:24px}
+.form label{display:block;margin-bottom:6px;font-weight:700;font-size:15px}
+.form label span{color:var(--terra-deep)}
+.form input,.form textarea{width:100%;padding:13px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;font-size:17px}
+.form textarea{min-height:130px;resize:vertical}
+.form [aria-invalid="true"]{border-color:#B3261E;background:#FFF6F5}
+.err{display:none;margin-top:6px;font-size:14px;font-weight:500;color:#B3261E}
+[aria-invalid="true"]+.err{display:block}
+.sent{display:grid;gap:14px;padding:24px}
+.sent pre{margin:0;padding:14px;border-radius:14px;background:var(--blush);font-family:inherit;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:820px){.contact-in{grid-template-columns:1fr}}
+
+/* kosher */
+.kosher-card{display:flex;flex-wrap:wrap;align-items:center;gap:28px 44px;padding:clamp(24px,4vw,44px);margin-bottom:clamp(52px,7vw,92px)}
+.kosher-card>div{flex:1 1 320px;min-width:0;display:grid;gap:14px;font-size:clamp(18px,2.1vw,21px)}
+.seal{flex:none;width:clamp(150px,30vw,215px);height:auto}
+.nowrap{white-space:nowrap}
+
+/* footer */
+.foot{background:#fff;color:var(--ink);padding:40px 0 24px;border-top:1px solid var(--line)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:28px 48px}
+.foot-logo{flex:none;width:min(100%,205px)}
+.foot-logo img{width:100%;height:auto}
+.foot-info{display:grid;gap:2px;justify-items:start}
+.foot-line{display:inline-flex;align-items:center;gap:10px;min-height:40px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.foot-line svg{flex:none;color:var(--terra)}
+a.foot-line:hover span{text-decoration:underline}
+.foot-info p{margin:2px 0 2px 30px}
+.foot-kosher{display:inline-block;margin:6px 0 0 30px;padding:8px 0;color:var(--terra-deep);font-weight:700}
+.signup{flex:0 1 310px;display:grid;gap:8px}
+.signup label{font-weight:800;font-size:16px;line-height:1.25}
+.signup-row{display:flex;flex-wrap:wrap;gap:10px}
+.signup input{flex:1 1 150px;min-width:0;height:44px;padding:0 15px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px}
+.signup input[aria-invalid="true"]{border-color:#B3261E}
+.signup .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:0 4px 0 var(--ink)}
+.signup-msg{min-height:1.4em;font-size:13px}
+.signup-msg.bad{color:#B3261E}
+.foot-base{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:#555}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:64px 12px 76px;background:rgba(10,10,10,.95)}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:14px;box-shadow:0 0 0 3px #fff}
+.lb button{position:absolute;width:50px;height:50px;border:2px solid #fff;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.lb button[hidden]{display:none}
+.lb :focus-visible{outline-color:var(--peach)}
+.lb-x{top:8px;right:12px}
+.lb-prev{left:12px;bottom:12px}
+.lb-next{right:12px;bottom:12px}
+.lb-count{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:#fff;font-weight:700}
+@media (min-width:760px){.lb{padding:40px 84px}.lb-prev,.lb-next{bottom:auto;top:50%;margin-top:-25px}.lb-count{bottom:10px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#home" aria-label="The Cookie Bar home"><img src="i/logo.png" width="860" height="182" alt="The Cookie Bar, custom printed cookies"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" data-r="home">Home</a>
+      <a href="#collections" data-r="collections">Cookie Collections</a>
+      <a href="#seasonal" data-r="seasonal">Seasonal</a>
+      <a href="#activities" data-r="activities">Activities</a>
+      <a href="#edible-prints" data-r="edible-prints">Edible Prints</a>
+      <a href="#pricing" data-r="pricing">Pricing</a>
+      <a href="#contact" data-r="contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="#home" aria-label="The Cookie Bar home"><img src="i/logo.png" width="860" height="182" alt="The Cookie Bar, custom printed cookies"></a>
+    <div class="foot-info">
+      <a class="foot-line" href="mailto:thecookiebarnj@gmail.com" aria-label="Email thecookiebarnj@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>thecookiebarnj@gmail.com</span></a>
+      <a class="foot-line" href="tel:+17325039772" aria-label="Call 732-503-9772"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>732-503-9772</span></a>
+      <div class="foot-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Lakewood, New Jersey</span></div>
+      <p>Local pickup, delivery and nationwide shipping</p>
+      <a class="foot-kosher" href="#kosher">Kosher Certification</a>
+    </div>
+    <form class="signup" id="signup" novalidate>
+      <label for="su-email">Bring The Cookie Bar to your inbox</label>
+      <div class="signup-row"><input id="su-email" name="email" type="email" autocomplete="email" placeholder="Your email address" aria-describedby="su-msg"><button class="btn" type="submit">Sign up</button></div>
+      <p class="signup-msg" id="su-msg" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap"><p class="foot-base">©2026 The Cookie Bar</p></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-x" id="lbX" type="button" aria-label="Close photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-prev" id="lbPrev" type="button" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" id="lbNext" type="button" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-count" id="lbCount" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var EMAIL='thecookiebarnj@gmail.com';
+/* At launch, put the address of your form-to-email service here so each submission is emailed to The Cookie Bar. While empty, the form hands the message to the visitor's email app. */
+var FORM_ENDPOINT='/api/contact';
+
+var COLLECTIONS=[['activities','Activities',17],['anniversary','Anniversary',20],['baby','Baby',25],['bar-mitzvah','Bar Mitzvah',25],['bas-mitzvah','Bas Mitzvah',25],['birthday','Birthday',25],['congratulations','Congratulations',25],['corporate','Corporate',25],['engagement','Engagement',25],['jumbo-cookie','Jumbo Cookie',25],['miscellaneous','Miscellaneous',25],['proposal','Proposal',25],['upsherin','Upsherin',25]];
+var SEASONAL=[['chanukah','Chanukah',25],['holidays','Holidays',18],['purim','Purim',25],['rosh-hashana','Rosh Hashana',3],['sukkos','Sukkos',4]];
+var ACTS=[
+  {k:'decorate',t:'Decorating Cookies',img:'i/kits/01.jpg',p:"Our cookie decorating kits include everything you need to decorate cookies. Whether you're a beginner or an experienced decorator, our kits are perfect for all ages and skill levels. This is a great gift or activity to enjoy with your family and friends!",tip:'Try it: pipe some icing, then add sprinkles',c:['#FFFFFF','#F8AF9E','#AF5E4B','#6EC1E4'],n:['White icing','Peach icing','Terracotta icing','Blue icing']},
+  {k:'color',t:'Coloring Cookies',img:'i/kits/02.jpg',p:"Get creative with The Cookie Bar's color your own cookie kits! Using edible markers, you can color your own edible works of art. This is the perfect activity to do with family and friends. It's a fun way to get creative and enjoy delicious cookies at the same time!",tip:'Try it: pick a marker and color the flower',c:['#E5484D','#F5A524','#46A758','#3E63DD','#8E4EC6'],n:['Red marker','Orange marker','Green marker','Blue marker','Purple marker']},
+  {k:'paint',t:'Paint-Your-Own Cookies',img:'i/kits/03.jpg',p:"Have fun painting with The Cookie Bar’s paint-your-own cookies! Dip your brush in water, choose a color from the edible palette, and start painting!",tip:'Try it: choose a color and paint the rainbow',c:['#F06292','#FFC83D','#4FC3F7','#66BB6A','#BA68C8'],n:['Pink paint','Yellow paint','Blue paint','Green paint','Purple paint']},
+  {k:'pearls',t:'Edible Pearl Art Activity',img:'i/kits/04.jpg',p:"Add a little sparkle to your event with The Cookie Bar’s edible pearl decorating kits! With edible glue and an assortment of edible pearls, you can create your very own cookie masterpiece!",tip:'Try it: tap to place pearls on the heart',c:['#F3EFE8','#E3B94F','#F8AF9E','#8FC9E8'],n:['White pearls','Gold pearls','Peach pearls','Blue pearls']}
+];
+
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var main=document.getElementById('main'), nav=document.getElementById('nav'), menuBtn=document.getElementById('menuBtn');
+var LB={}, pendingMsg='';
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function pad2(n){return (n<10?'0':'')+n;}
+function srcs(slug,n){var a=[];for(var i=1;i<=n;i++)a.push('i/'+slug+'/'+pad2(i)+'.jpg');return a;}
+function find(list,slug){for(var i=0;i<list.length;i++)if(list[i][0]===slug)return list[i];return null;}
+var ARROW='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+/* ---------- pages ---------- */
+function pageHome(){
+  var home=srcs('home',9); LB.home=home;
+  var cards=home.map(function(s,i){return '<button class="reel-card" type="button" data-lb="home" data-i="'+i+'" aria-label="Open cookie photo '+(i+1)+'"><img src="'+s+'" alt="Custom printed cookies, photo '+(i+1)+'"'+(i>2?' loading="lazy"':'')+'></button>';}).join('');
+  function rv(n,q){return '<figure class="card rcard"><blockquote>“'+q+'”</blockquote><figcaption>'+n+'</figcaption></figure>';}
+  var cookie='<svg viewBox="0 0 320 330" aria-hidden="true"><defs>'+
+    '<radialGradient id="gBis" cx="42%" cy="36%" r="75%"><stop offset="0" stop-color="#F6DDB0"/><stop offset=".62" stop-color="#EBC68C"/><stop offset="1" stop-color="#D2A05C"/></radialGradient>'+
+    '<radialGradient id="gIce" cx="40%" cy="32%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".8" stop-color="#FCF8F1"/><stop offset="1" stop-color="#EFE6D8"/></radialGradient>'+
+    '<filter id="fSpeck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.52  0 0 0 0 0.33  0 0 0 0 0.12  1.9 0 0 0 -0.82"/><feComposite operator="in" in2="SourceGraphic"/></filter>'+
+    '<filter id="fSoft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>'+
+    '<filter id="fEdge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4"/></filter>'+
+    '<mask id="mBis" maskUnits="userSpaceOnUse" x="-60" y="-60" width="440" height="450"><rect x="-60" y="-60" width="440" height="450" fill="#fff"/><g id="biteA"></g></mask>'+
+    '<mask id="mIce" maskUnits="userSpaceOnUse" x="-60" y="-60" width="440" height="450"><rect x="-60" y="-60" width="440" height="450" fill="#fff"/><g id="biteB"></g></mask></defs>'+
+    '<ellipse cx="164" cy="308" rx="112" ry="12" fill="#5B3A1A" opacity=".3" filter="url(#fSoft)"/>'+
+    '<g id="cookieG"><g mask="url(#mBis)"><circle cx="160" cy="165" r="142" fill="#B98443"/><circle cx="160" cy="160" r="142" fill="url(#gBis)"/><circle cx="160" cy="160" r="142" fill="#000" opacity=".4" filter="url(#fSpeck)"/><circle cx="160" cy="160" r="139" fill="none" stroke="#C48F4C" stroke-width="5" opacity=".5"/></g>'+
+    '<g mask="url(#mIce)"><circle cx="160" cy="164" r="121" fill="#9C6B2F" opacity=".55" filter="url(#fEdge)"/><circle cx="160" cy="160" r="120" fill="url(#gIce)"/><circle cx="160" cy="160" r="119" fill="none" stroke="#E6DAC8" stroke-width="2"/>'+
+    '<g font-family="Nunito, Avenir Next, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="28" text-anchor="middle" fill="#AF5E4B"><text x="160" y="141">Your logo</text><text x="160" y="172">or design</text><text x="160" y="203">here</text></g></g></g>'+
+    '<g id="crumbs"></g></svg>';
+  return ''+
+  '<section class="hero"><div class="wrap hero-in">'+
+    '<div><h1>About The Cookie Bar</h1>'+
+    '<p class="big">At The Cookie Bar we create all that you can imagine on a cookie!</p>'+
+    '<div class="copy"><p>Our custom printed cookies are hand-created and personally designed for your occasion, event, or gift.</p>'+
+    '<p>These cookies are the perfect personal touch for corporate events, proposals, engagements, Bar/Bas Mitzvahs, birthdays, or any other momentous affair.</p>'+
+    '<p>Based in Lakewood, NJ with local pickup, delivery and nationwide shipping.</p></div>'+
+    '<div class="btns"><a class="btn" href="#collections">Cookie collections</a><a class="btn alt" href="#contact">Contact us</a></div></div>'+
+    '<div class="cookie-stage"><button class="cookie-btn" id="biteBtn" type="button" aria-label="Take a bite of the cookie">'+cookie+'</button>'+
+      '<p class="cookie-hint" id="biteHint" aria-live="polite">Tap the cookie to take a bite</p></div>'+
+  '</div></section>'+
+  '<section class="reel-sec"><div class="wrap reel-head"><h2>From the lookbook</h2>'+
+    '<div class="reel-nav"><button class="round-btn" id="reelPrev" type="button" aria-label="Previous photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+    '<button class="round-btn" id="reelNext" type="button" aria-label="More photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>'+
+    '<div class="reel" id="reel" tabindex="0" aria-label="Cookie photos. Scroll sideways to see more.">'+cards+'</div></section>'+
+  '<section class="quote"><div class="wrap"><blockquote>“A balanced diet is a cookie in each hand.”</blockquote></div></section>'+
+  '<section class="review"><div class="wrap"><h2>Customer reviews</h2><div class="reviews">'+
+    '<div class="rcol">'+rv('Alex N.','Best cookies I ever had highly recommend 10/10 everything')+rv('Pessy B.','I ordered cookies for my friends sweet sixteen. The cookies were a huge hit.')+'</div>'+
+    '<div class="rcol">'+rv('Malka F.','I was extremely impressed with the product and professionalism of the cookie bar! The cookies were artistic, neat and delicious!! The cookie bar has amazing customer service and created a beautiful original design for my cookies. I highly recommend the cookie bar for everyone for any occasion!')+'</div>'+
+    '<div class="rcol">'+rv('Andrew S.','The most delicious soft and crunchy sugar cookies I’ve ever had. A must for any simcha!!')+rv('Mordy S.','So many choices. Was so happy to order for my Simcha. Highly recommend!')+'</div>'+
+  '</div></div></section>';
+}
+
+function pageGrid(kind){
+  var list=kind==='collections'?COLLECTIONS:SEASONAL, pre=kind==='collections'?'c':'s';
+  var tiles=list.map(function(c,i){return '<a class="tile tilt" href="#'+pre+'-'+c[0]+'"><img src="i/'+c[0]+'/01.jpg" alt=""'+(i>3?' loading="lazy"':'')+'><span class="tile-label"><b>'+c[1]+'</b><span>'+c[2]+' photos</span></span></a>';}).join('');
+  return '<section class="phead"><div class="wrap"><h1>'+(kind==='collections'?'Cookie Collections':'Seasonal')+'</h1></div></section>'+
+    '<section><div class="wrap grid">'+tiles+'</div></section>';
+}
+
+function pageGallery(kind,c){
+  var list=srcs(c[0],c[2]); LB.gal=list;
+  var parent=kind==='c'?['collections','Cookie Collections']:['seasonal','Seasonal'];
+  var thumbs=list.map(function(s,i){return '<button class="thumb" type="button" data-lb="gal" data-i="'+i+'" aria-label="Open '+c[1]+' photo '+(i+1)+'"><img src="'+s+'" alt="'+c[1]+' cookies, photo '+(i+1)+'"'+(i>5?' loading="lazy"':'')+'></button>';}).join('');
+  return '<section class="phead"><div class="wrap"><a class="back" href="#'+parent[0]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'+parent[1]+'</a><h1>'+c[1]+'</h1></div></section>'+
+    '<section><div class="wrap thumbs">'+thumbs+'</div></section>'+
+    '<section class="cta"><div class="wrap"><h2>See something you love?</h2><p>Orders are placed by phone or email, not through the site.</p><div class="btns"><a class="btn alt" href="#contact">Contact us</a></div></div></section>';
+}
+
+function pageActivities(){
+  LB.acts=ACTS.map(function(a){return a.img;});
+  var secs=ACTS.map(function(a,i){
+    var sw=a.c.map(function(col,j){return '<button class="sw" type="button" data-c="'+col+'" aria-pressed="'+(j===(a.k==='decorate'?1:0)?'true':'false')+'" aria-label="'+a.n[j]+'"><i style="background:'+col+'"></i></button>';}).join('');
+    return '<section class="act'+(i%2?' tint':'')+'"><div class="wrap act-in">'+
+      '<div class="act-media"><button class="act-photo tilt" type="button" data-lb="acts" data-i="'+i+'" aria-label="Open photo of '+a.t+'" style="display:block;width:100%;padding:0;cursor:zoom-in"><img src="'+a.img+'" alt="'+a.t+' kit"></button></div>'+
+      '<div><p class="act-num">Activity '+(i+1)+' of 4</p><h2>'+a.t+'</h2><p>'+a.p+'</p>'+
+      '<div class="pad" data-pad="'+a.k+'"><p class="pad-title">'+a.tip+'</p><canvas width="300" height="300" role="img" aria-label="Cookie you can draw on with a mouse or finger"></canvas>'+
+      '<div class="pad-tools">'+sw+(a.k==='decorate'?'<button class="mini" type="button" data-act="sprinkle">Sprinkles</button>':'')+'<button class="mini" type="button" data-act="reset">Start over</button></div></div>'+
+      '</div></div></section>';
+  }).join('');
+  return '<section class="phead tight"><div class="wrap"><h1>Activities</h1><p class="lead">Try every activity right here on our website</p></div></section>'+secs+
+    '<section class="cta"><div class="wrap"><h2>Want an activity for your event?</h2><div class="btns"><a class="btn alt" href="#contact">Contact us</a></div></div></section>';
+}
+
+function pagePrints(){
+  var list=srcs('edible-prints',7); LB.prints=list;
+  var thumbs=list.map(function(s,i){return '<button class="thumb" type="button" data-lb="prints" data-i="'+i+'" aria-label="Open customer sample '+(i+1)+'"><img src="'+s+'" alt="Customer creation made with an edible print, sample '+(i+1)+'" loading="lazy"></button>';}).join('');
+  return '<section class="phead"><div class="wrap"><div><h1>Edible Prints</h1>'+
+    '<p class="lead">Send in your high quality PDF file, and we’ll print it for just $12 per sheet on edible frosting sheets!</p>'+
+    '<div class="btns" style="margin-top:24px"><a class="btn" href="mailto:'+EMAIL+'?subject=Edible%20print%20order">Email your PDF</a><a class="btn alt" href="#contact">Ask a question</a></div></div>'+
+    '</div></section>'+
+    '<section><div class="wrap"><div class="sec-h"><h2>Customer samples</h2><p class="lead" style="margin-top:10px">Check out these amazing samples from our talented customers for inspiration!</p></div><div class="thumbs">'+thumbs+'</div></div></section>';
+}
+
+function pagePricing(){
+  function ask(what){return '<a class="ask" href="#contact" data-ask="'+what+'">Ask about this '+ARROW+'</a>';}
+  return '<section class="phead"><div class="wrap"><h1>Pricing</h1></div></section>'+
+  '<section><div class="wrap"><div class="price-grid">'+
+    '<article class="card pcard tilt"><p class="name">Dozen</p><p class="amt">$55</p><ul><li>Twelve custom printed cookies</li><li>Standard shape: square or circle</li><li>Beautifully displayed in a gift box</li></ul>'+ask('the Dozen')+'</article>'+
+    '<article class="card pcard tilt"><p class="name">Large Cookie</p><p class="amt">$30</p><ul><li>One large custom cookie</li><li>Approximate size: 9" x 6"</li><li>Beautifully displayed in a gift box</li><li><b>Pickup or local delivery only</b></li></ul>'+ask('the Large Cookie')+'</article>'+
+    '<article class="card pcard tilt"><p class="name">Proposal Cookie Set</p><p class="amt">$64</p><ul><li>8 medium and 1 large heart-shaped cookie</li><li>Expertly designed to complement your color scheme</li><li>Enhances your proposal presentation</li></ul>'+ask('the Proposal Cookie Set')+'</article>'+
+  '</div>'+
+  '<div class="card know-box"><ul class="know"><li>Our standard cookies are either square or circle.</li><li>Additional shapes are available upon request.</li><li>Cookies can be individually wrapped for an additional $6 per dozen.</li></ul></div>'+
+  '<div class="bulk"><div><h2>Bulk Orders</h2><p>The Cookie Bar specializes in corporate events and parties. Contact us for more details on pricing.</p></div><a class="btn alt" href="#contact" data-ask="a bulk order">Contact us</a></div>'+
+  '</div></section>';
+}
+
+function pageContact(){
+  function ic(d){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';}
+  return '<section class="phead"><div class="wrap"><p class="kicker">We’d love to hear from you</p><h1>Contact Us</h1></div></section>'+
+  '<section><div class="wrap contact-in"><div class="contact-copy">'+
+    '<p class="lead">Our website is designed as a look book to showcase our cookie creations and orders cannot be placed through the site.</p>'+
+    '<p>To place an order, contact us and we’ll reply as soon as possible.</p>'+
+    '<div class="reach">'+
+      '<a href="tel:+17325039772">'+ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>')+'<span>732-503-9772<small>Tap to call</small></span></a>'+
+      '<a href="sms:+17325039772">'+ic('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>')+'<span>Text us<small>732-503-9772</small></span></a>'+
+      '<a href="https://wa.me/17325039772">'+ic('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M9 10c.5 2 2 3.500 4 4"/>')+'<span>WhatsApp<small>732-503-9772</small></span></a>'+
+      '<a href="mailto:'+EMAIL+'">'+ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')+'<span>'+EMAIL+'<small>Tap to email</small></span></a>'+
+    '</div></div>'+
+    '<div id="formBox"><form class="card form" id="cform" novalidate>'+
+      '<h3>Send us a message</h3>'+
+      '<div><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name">Please enter your name.</p></div>'+
+      '<div><label for="f-email">Email <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email">Please enter a valid email address.</p></div>'+
+      '<div><label for="f-phone">Phone <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone"><p class="err" id="e-phone">Please enter your phone number.</p></div>'+
+      '<div><label for="f-msg">Write a message <span aria-hidden="true">*</span></label><textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg">Please write a short message.</p></div>'+
+      '<button class="btn" type="submit">Send message</button>'+
+      '<p style="font-size:14px;color:#444">All fields are required.</p>'+
+    '</form></div>'+
+  '</div></section>';
+}
+
+function pageKosher(){
+  return '<section class="phead"><div class="wrap"><h1>Kosher Certification</h1></div></section>'+
+  '<section><div class="wrap"><div class="card kosher-card">'+
+    '<img class="seal" src="i/hechsher.jpg" width="346" height="308" alt="Kosher certification seal of Rabbi B. M. Spiegel">'+
+    '<div><p>The Cookie Bar is kosher certified under the hashgacha of R\u2019 Spiegel.</p>'+
+    '<p>He can be reached by calling: <span class="nowrap">732-666-1431</span></p>'+
+    '<p>All products used at The Cookie Bar are kosher pareve and the flour is yoshon and sifted.</p></div>'+
+  '</div></div></section>';
+}
+
+/* ---------- router ---------- */
+var ROUTES={home:pageHome,collections:function(){return pageGrid('collections');},seasonal:function(){return pageGrid('seasonal');},activities:pageActivities,'edible-prints':pagePrints,pricing:pagePricing,contact:pageContact,kosher:pageKosher};
+function route(){
+  var h=(location.hash||'').replace(/^#/,'')||'home', active=h, html;
+  var m=/^([cs])-(.+)$/.exec(h), cat=m&&find(m[1]==='c'?COLLECTIONS:SEASONAL,m[2]);
+  if(cat){html=pageGallery(m[1],cat);active=m[1]==='c'?'collections':'seasonal';}
+  else{if(!ROUTES[h]){h='home';active='home';}html=ROUTES[h]();}
+  main.innerHTML=html;
+  var T={collections:'Cookie Collections',seasonal:'Seasonal Cookies',activities:'Cookie Activities','edible-prints':'Edible Prints',pricing:'Pricing',contact:'Contact Us',kosher:'Kosher Certification'};
+  var pt=cat?(/cookie/i.test(cat[1])?cat[1]:cat[1]+' Cookies'):T[h];
+  document.title=pt?pt+' | The Cookie Bar, Lakewood NJ':'The Cookie Bar | Custom Printed Cookies in Lakewood, NJ';
+  $$('a',nav).forEach(function(a){if(a.getAttribute('data-r')===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  closeMenu();
+  window.scrollTo(0,0);
+  initPage();
+}
+function closeMenu(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}
+menuBtn.addEventListener('click',function(){var o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o?'true':'false');});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
+window.addEventListener('hashchange',route);
+
+function initPage(){
+  $$('.tilt',main).forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse'||RM)return;
+      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(700px) rotateX('+(-y*8).toFixed(2)+'deg) rotateY('+(x*10).toFixed(2)+'deg) translateY(-4px)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform='';});
+  });
+  initBite(); initReel(); initForm();
+  $$('.pad',main).forEach(initPad);
+}
+
+/* ask-about links carry a note into the contact form */
+main.addEventListener('click',function(e){
+  var a=e.target.closest('[data-ask]');
+  if(a)pendingMsg='Hi! I would like to ask about '+a.getAttribute('data-ask')+'.';
+  var t=e.target.closest('[data-lb]');
+  if(t){var g=LB[t.getAttribute('data-lb')];if(g)openLB(g,+t.getAttribute('data-i'),t);}
+});
+
+/* ---------- hero cookie: tap to bite ---------- */
+function initBite(){
+  var btn=$('#biteBtn');if(!btn)return;
+  var NS='http://www.w3.org/2000/svg',hA=$('#biteA'),hB=$('#biteB'),crumbs=$('#crumbs'),g=$('#cookieG'),hint=$('#biteHint');
+  var angles=[-38,152,24,-112,96],lines=['Yum! Take another bite','Mmm, keep going','Almost gone…','One more bite!','All gone! Tap for a fresh cookie'],tones=['#E8C183','#CFA05C','#F6E6C8','#D9B274'],bites=0;
+  function circle(p,cx,cy,r,fill){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx.toFixed(1));c.setAttribute('cy',cy.toFixed(1));c.setAttribute('r',r);c.setAttribute('fill',fill);p.appendChild(c);return c;}
+  btn.addEventListener('click',function(){
+    if(bites>=5){
+      bites=0;hA.innerHTML='';hB.innerHTML='';hint.textContent='Fresh cookie! Tap to take a bite';
+      if(!RM&&g.animate)g.animate([{transform:'scale(.55) rotate(-25deg)',opacity:.3},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:440,easing:'cubic-bezier(.2,1.5,.4,1)'});
+      return;
+    }
+    var a=angles[bites]*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a),cx=160+cs*158,cy=160+sn*158;
+    /* the icing breaks back a little further than the cookie, so each bite shows a rim of bare cookie */
+    [[0,0,46],[42,6,30],[-42,6,30]].forEach(function(o){var x=cx-sn*o[0]-cs*o[1],y=cy+cs*o[0]-sn*o[1];circle(hA,x,y,o[2],'#000');circle(hB,x,y,o[2]+7,'#000');});
+    if(!RM){for(var i=0;i<8;i++){(function(){
+      var c=circle(crumbs,160+cs*128+(Math.random()-.5)*50,160+sn*128+(Math.random()-.5)*50,2.5+Math.random()*4.5,tones[i%tones.length]);
+      if(!c.animate){c.remove();return;}
+      var dx=cs*(50+Math.random()*70)+(Math.random()-.5)*50,dy=sn*(40+Math.random()*60)+50+Math.random()*50;
+      c.animate([{transform:'translate(0px,0px)',opacity:1},{transform:'translate('+dx.toFixed(0)+'px,'+dy.toFixed(0)+'px)',opacity:0}],{duration:650+Math.random()*350,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=function(){c.remove();};
+    })();}}
+    hint.textContent=lines[bites];bites++;
+  });
+}
+
+var topBar=$('.top');
+window.addEventListener('scroll',function(){topBar.classList.toggle('scrolled',window.scrollY>4);},{passive:true});
+
+/* ---------- home photo reel ---------- */
+function initReel(){
+  var reel=$('#reel');if(!reel)return;
+  var cards=$$('.reel-card',reel),tick=false;
+  function paint(){
+    tick=false;var w=reel.clientWidth,mid=reel.scrollLeft+w/2;
+    cards.forEach(function(c){
+      var d=(c.offsetLeft+c.offsetWidth/2-mid)/w;d=Math.max(-1,Math.min(1,d));
+      c.style.transform='perspective(900px) rotateY('+(-d*26).toFixed(2)+'deg) scale('+(1-Math.abs(d)*.14).toFixed(3)+')';
+    });
+  }
+  if(!RM){reel.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(paint);}},{passive:true});window.addEventListener('resize',paint);paint();}
+  function step(dir){reel.scrollBy({left:dir*(cards[0].offsetWidth+16),behavior:RM?'auto':'smooth'});}
+  $('#reelPrev').addEventListener('click',function(){step(-1);});
+  $('#reelNext').addEventListener('click',function(){step(1);});
+}
+
+/* ---------- lightbox ---------- */
+var lb=$('#lb'),lbImg=$('#lbImg'),lbCount=$('#lbCount'),lbList=[],lbI=0,lbFrom=null,lbX0=null;
+function showLB(){lbImg.src=lbList[lbI];lbImg.alt='Photo '+(lbI+1)+' of '+lbList.length;lbCount.textContent=(lbI+1)+' / '+lbList.length;var one=lbList.length<2;$('#lbPrev').hidden=one;$('#lbNext').hidden=one;}
+function openLB(list,i,from){lbList=list;lbI=i||0;lbFrom=from||null;lb.hidden=false;document.body.style.overflow='hidden';showLB();$('#lbX').focus();}
+function closeLB(){lb.hidden=true;document.body.style.overflow='';lbImg.removeAttribute('src');if(lbFrom&&document.contains(lbFrom))lbFrom.focus();}
+function moveLB(d){lbI=(lbI+d+lbList.length)%lbList.length;showLB();}
+$('#lbX').addEventListener('click',closeLB);
+$('#lbPrev').addEventListener('click',function(){moveLB(-1);});
+$('#lbNext').addEventListener('click',function(){moveLB(1);});
+lb.addEventListener('click',function(e){if(e.target===lb)closeLB();});
+lb.addEventListener('pointerdown',function(e){lbX0=e.clientX;});
+lb.addEventListener('pointerup',function(e){if(lbX0===null)return;var dx=e.clientX-lbX0;lbX0=null;if(Math.abs(dx)>45&&lbList.length>1)moveLB(dx<0?1:-1);});
+document.addEventListener('keydown',function(e){
+  if(lb.hidden)return;
+  if(e.key==='Escape')closeLB();else if(e.key==='ArrowRight')moveLB(1);else if(e.key==='ArrowLeft')moveLB(-1);
+  else if(e.key==='Tab'){var f=$$('button:not([hidden])',lb),k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus();}
+});
+
+/* ---------- activity cookie pads ---------- */
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function initPad(root){
+  var mode=root.getAttribute('data-pad'),cv=$('canvas',root),ctx=cv.getContext('2d'),S=300,dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=S*dpr;cv.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var layer=document.createElement('canvas');layer.width=S*dpr;layer.height=S*dpr;var lx=layer.getContext('2d');lx.setTransform(dpr,0,0,dpr,0,0);lx.lineCap='round';lx.lineJoin='round';
+  var round=(mode==='decorate'||mode==='pearls'),color=$('.sw[aria-pressed="true"]',root).getAttribute('data-c'),last=null,lastPearl=null;
+  function shape(inset){if(round){ctx.beginPath();ctx.arc(150,150,132-inset,0,Math.PI*2);}else rrect(ctx,20+inset,20+inset,260-inset*2,260-inset*2,38-inset/2);}
+  function heart(k){var t=k/30*Math.PI*2;return [150+6.3*16*Math.pow(Math.sin(t),3),142-6.3*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))];}
+  function art(){
+    ctx.strokeStyle='#111';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.lineJoin='round';
+    if(mode==='color'){
+      ctx.beginPath();ctx.moveTo(150,172);ctx.quadraticCurveTo(138,212,152,252);ctx.stroke();
+      ctx.beginPath();ctx.ellipse(126,222,24,11,-.5,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.ellipse(176,234,24,11,.5,0,Math.PI*2);ctx.stroke();
+      for(var k=0;k<6;k++){var a=k*Math.PI/3;ctx.beginPath();ctx.ellipse(150+Math.cos(a)*42,118+Math.sin(a)*42,28,18,a,0,Math.PI*2);ctx.stroke();}
+      ctx.beginPath();ctx.arc(150,118,18,0,Math.PI*2);ctx.stroke();
+    }else if(mode==='paint'){
+      [98,76,54,32].forEach(function(r){ctx.beginPath();ctx.arc(150,196,r,Math.PI,Math.PI*2);ctx.stroke();});
+      [[52,196],[74,184],[98,196],[202,196],[226,184],[248,196]].forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],19,0,Math.PI*2);ctx.fillStyle='#FFFDF8';ctx.fill();ctx.stroke();});
+    }else if(mode==='pearls'){
+      ctx.fillStyle='#CFC3BB';for(var j=0;j<30;j++){var p=heart(j);ctx.beginPath();ctx.arc(p[0],p[1],3,0,Math.PI*2);ctx.fill();}
+    }
+  }
+  function render(){
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.clearRect(0,0,S,S);
+    ctx.save();ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=10;ctx.shadowOffsetY=6;shape(0);ctx.fillStyle='#E9C49A';ctx.fill();ctx.restore();
+    if(mode!=='decorate'){shape(9);ctx.fillStyle='#FFFDF8';ctx.fill();}
+    if(mode==='pearls')art();
+    ctx.save();shape(mode==='decorate'?5:11);ctx.clip();
+    if(mode==='paint')ctx.globalAlpha=.62;
+    if(mode==='decorate'||mode==='pearls'){ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=3;ctx.shadowOffsetY=2;}
+    ctx.drawImage(layer,0,0,S,S);ctx.restore();
+    if(mode==='color'||mode==='paint')art();
+  }
+  function pearl(x,y){
+    var g=lx.createRadialGradient(x-2.5,y-3,1,x,y,8.5);g.addColorStop(0,'#fff');g.addColorStop(.5,color);g.addColorStop(1,color);
+    lx.beginPath();lx.arc(x,y,8,0,Math.PI*2);lx.fillStyle=g;lx.fill();lx.lineWidth=1;lx.strokeStyle='rgba(0,0,0,.28)';lx.stroke();
+  }
+  function stroke(a,b){
+    if(mode==='pearls'){if(!lastPearl||Math.hypot(b[0]-lastPearl[0],b[1]-lastPearl[1])>=18){pearl(b[0],b[1]);lastPearl=b;}return;}
+    lx.strokeStyle=color;lx.lineWidth=mode==='decorate'?12:mode==='color'?11:26;
+    lx.beginPath();lx.moveTo(a[0],a[1]);lx.lineTo(b[0],b[1]);lx.stroke();
+  }
+  function sprinkle(n){
+    var cols=['#AF5E4B','#F8AF9E','#FFFFFF','#6EC1E4','#F5C542'];
+    for(var i=0;i<n;i++){var r=Math.sqrt(Math.random())*112,t=Math.random()*Math.PI*2,x=150+Math.cos(t)*r,y=150+Math.sin(t)*r,q=Math.random()*Math.PI;
+      lx.strokeStyle=cols[i%cols.length];lx.lineWidth=4;lx.beginPath();lx.moveTo(x-Math.cos(q)*5,y-Math.sin(q)*5);lx.lineTo(x+Math.cos(q)*5,y+Math.sin(q)*5);lx.stroke();}
+  }
+  function seed(){
+    var keep=color;
+    if(mode==='decorate'){color='#FFFFFF';var pts=[[70,120],[100,96],[130,124],[160,96],[190,124],[220,98],[232,120]];for(var i=1;i<pts.length;i++)stroke(pts[i-1],pts[i]);sprinkle(16);}
+    else if(mode==='color'){color='#F5A524';for(var y=106;y<=130;y+=8)stroke([182,y],[204,y]);}
+    else if(mode==='paint'){color='#F06292';lx.strokeStyle=color;lx.lineWidth=20;lx.beginPath();lx.arc(150,196,87,Math.PI*1.08,Math.PI*1.55);lx.stroke();}
+    else{color='#E3B94F';for(var k=0;k<9;k++){var p=heart(k);pearl(p[0],p[1]);}}
+    color=keep;
+  }
+  function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height];}
+  cv.addEventListener('pointerdown',function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(x){}last=pos(e);lastPearl=null;stroke(last,last);render();});
+  cv.addEventListener('pointermove',function(e){if(!last)return;var p=pos(e);stroke(last,p);last=p;render();});
+  ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){last=null;});});
+  root.addEventListener('click',function(e){
+    var s=e.target.closest('.sw'),m=e.target.closest('.mini');
+    if(s){$$('.sw',root).forEach(function(b){b.setAttribute('aria-pressed',b===s?'true':'false');});color=s.getAttribute('data-c');}
+    if(m){if(m.getAttribute('data-act')==='reset')lx.clearRect(0,0,S,S);else sprinkle(22);render();}
+  });
+  seed();render();
+}
+
+/* ---------- contact form ---------- */
+function initForm(){
+  var form=$('#cform');if(!form)return;
+  var f={name:$('#f-name'),email:$('#f-email'),phone:$('#f-phone'),msg:$('#f-msg')};
+  if(pendingMsg){f.msg.value=pendingMsg;pendingMsg='';}
+  function ok(k){var v=f[k].value.trim();if(k==='email')return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);if(k==='phone')return v.replace(/\D/g,'').length>=7;return v.length>0;}
+  Object.keys(f).forEach(function(k){f[k].addEventListener('input',function(){if(f[k].getAttribute('aria-invalid')==='true'&&ok(k))f[k].removeAttribute('aria-invalid');});});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var bad=null;
+    Object.keys(f).forEach(function(k){if(ok(k))f[k].removeAttribute('aria-invalid');else{f[k].setAttribute('aria-invalid','true');bad=bad||f[k];}});
+    if(bad){bad.focus();return;}
+    var v={name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),message:f.msg.value.trim()};
+    var text='Name: '+v.name+'\nEmail: '+v.email+'\nPhone: '+v.phone+'\n\n'+v.message;
+    var mail='mailto:'+EMAIL+'?subject='+encodeURIComponent('Message from '+v.name+' (thecookiebarnj.com)')+'&body='+encodeURIComponent(text);
+    var box=$('#formBox');
+    function handoff(){
+      box.innerHTML='<div class="card sent" tabindex="-1"><h3>One last tap, '+esc(v.name.split(' ')[0])+'</h3><p>Your message is ready. Tap the button to send it to The Cookie Bar from your email.</p><pre>'+esc(text)+'</pre><a class="btn" href="'+mail+'">Send from my email</a><p style="font-size:14px;color:#444">Goes to '+EMAIL+'</p></div>';
+      $('.sent',box).focus();
+    }
+    if(!FORM_ENDPOINT){handoff();return;}
+    var b=$('button[type=submit]',form);b.disabled=true;b.textContent='Sending…';
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(v)})
+      .then(function(r){if(!r.ok)throw new Error('send failed');box.innerHTML='<div class="card sent" tabindex="-1"><h3>Thanks, '+esc(v.name.split(' ')[0])+'!</h3><p>Your message is on its way. We’ll reply as soon as possible.</p></div>';$('.sent',box).focus();})
+      .catch(handoff);
+  });
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* Footer email sign-up. At launch, put the address of your email-list service in SIGNUP_ENDPOINT so each address is collected automatically. While empty, the box hands the sign-up to the visitor's email app, addressed to The Cookie Bar. */
+var SIGNUP_ENDPOINT='/api/signup';
+(function(){
+  var form=$('#signup'),inp=$('#su-email'),msg=$('#su-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=inp.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){inp.setAttribute('aria-invalid','true');msg.className='signup-msg bad';msg.textContent='Please enter a valid email address.';inp.focus();return;}
+    inp.removeAttribute('aria-invalid');msg.className='signup-msg';
+    var mail='mailto:'+EMAIL+'?subject='+encodeURIComponent('Add me to The Cookie Bar emails')+'&body='+encodeURIComponent('Please add '+v+' to The Cookie Bar email list.');
+    function handoff(){msg.innerHTML='One last tap: <a href="'+mail+'">send your sign-up</a> from your email.';}
+    if(!SIGNUP_ENDPOINT){handoff();return;}
+    fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:v})})
+      .then(function(r){if(!r.ok)throw new Error('sign-up failed');inp.value='';msg.textContent='Thank you! You\u2019re on the list.';})
+      .catch(handoff);
+  });
+})();
+
+route();
+})();
+</script>
+</body>
+</html>
