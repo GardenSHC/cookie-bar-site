@@ -284,8 +284,8 @@ var EMAIL='thecookiebarnj@gmail.com';
 /* At launch, put the address of your form-to-email service here so each submission is emailed to The Cookie Bar. While empty, the form hands the message to the visitor's email app. */
 var FORM_ENDPOINT='/api/contact';
 
-var COLLECTIONS=[['activities','Activities',17],['anniversary','Anniversary',20],['baby','Baby',25],['bar-mitzvah','Bar Mitzvah',25],['bas-mitzvah','Bas Mitzvah',25],['birthday','Birthday',25],['congratulations','Congratulations',25],['corporate','Corporate',25],['engagement','Engagement',25],['jumbo-cookie','Jumbo Cookie',25],['miscellaneous','Miscellaneous',25],['proposal','Proposal',25],['upsherin','Upsherin',25]];
-var SEASONAL=[['chanukah','Chanukah',25],['holidays','Holidays',18],['purim','Purim',25],['rosh-hashana','Rosh Hashana',3],['sukkos','Sukkos',4]];
+var COLLECTIONS=[['activities','Activities',16],['anniversary','Anniversary',23],['baby','Baby',113],['bar-mitzvah','Bar Mitzvah',59],['bas-mitzvah','Bas Mitzvah',119],['birthday','Birthday',103],['congratulations','Congratulations',39],['corporate','Corporate',92],['engagement','Engagement',190],['jumbo-cookie','Jumbo Cookie',77],['miscellaneous','Miscellaneous',80],['proposal','Proposal',92],['upsherin','Upsherin',148]];
+var SEASONAL=[['chanukah','Chanukah',41],['holidays','Holidays',15],['purim','Purim',223],['rosh-hashana','Rosh Hashana',12],['sukkos','Sukkos',10]];
 var ACTS=[
   {k:'decorate',t:'Decorating Cookies',img:'i/kits/01.jpg',p:"Our cookie decorating kits include everything you need to decorate cookies. Whether you're a beginner or an experienced decorator, our kits are perfect for all ages and skill levels. This is a great gift or activity to enjoy with your family and friends!",tip:'Try it: pipe some icing, then add sprinkles',c:['#FFFFFF','#F8AF9E','#AF5E4B','#6EC1E4'],n:['White icing','Peach icing','Terracotta icing','Blue icing']},
   {k:'color',t:'Coloring Cookies',img:'i/kits/02.jpg',p:"Get creative with The Cookie Bar's color your own cookie kits! Using edible markers, you can color your own edible works of art. This is the perfect activity to do with family and friends. It's a fun way to get creative and enjoy delicious cookies at the same time!",tip:'Try it: pick a marker and color the flower',c:['#E5484D','#F5A524','#46A758','#3E63DD','#8E4EC6'],n:['Red marker','Orange marker','Green marker','Blue marker','Purple marker']},
@@ -375,7 +375,7 @@ function pageActivities(){
 }
 
 function pagePrints(){
-  var list=srcs('edible-prints',7); LB.prints=list;
+  var list=srcs('edible-prints',13); LB.prints=list;
   var thumbs=list.map(function(s,i){return '<button class="thumb" type="button" data-lb="prints" data-i="'+i+'" aria-label="Open customer sample '+(i+1)+'"><img src="'+s+'" alt="Customer creation made with an edible print, sample '+(i+1)+'" loading="lazy"></button>';}).join('');
   return '<section class="phead"><div class="wrap"><div><h1>Edible Prints</h1>'+
     '<p class="lead">Send in your high quality PDF file, and we’ll print it for just $12 per sheet on edible frosting sheets!</p>'+
