@@ -20,3 +20,10 @@ They are saved in the Cloudflare D1 database `cookiebar`:
 
 - `signups`: email, created_at
 - `messages`: name, email, phone, message, created_at
+
+## Email alerts for new messages
+
+`notify/` is a small separate Cloudflare Worker, `cookie-bar-notify`. Once a minute it looks for
+contact-form messages that have not been emailed yet and sends each one to thecookiebarnj@gmail.com
+(the address must be verified under Email Routing, Destination addresses, in Cloudflare).
+It is deployed by Cloudflare from this repository with the root directory set to `notify`.
