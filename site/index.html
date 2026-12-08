@@ -103,6 +103,8 @@ main>*{animation:pin .35s ease both}
 .rcard figcaption{margin-top:12px;font-weight:700;color:var(--terra-deep)}
 .cta{background:var(--terra);color:#fff;padding:clamp(40px,6vw,72px) 0;text-align:center}
 .cta h2{color:#fff}
+.cta h2 a{color:inherit;text-decoration:none}
+.cta h2 a:hover{text-decoration:underline;text-underline-offset:6px}
 .cta p{margin:12px auto 0;max-width:30em;font-size:19px;font-weight:500}
 .cta .btns{justify-content:center;margin-top:24px}
 
@@ -284,13 +286,18 @@ var EMAIL='thecookiebarnj@gmail.com';
 /* At launch, put the address of your form-to-email service here so each submission is emailed to The Cookie Bar. While empty, the form hands the message to the visitor's email app. */
 var FORM_ENDPOINT='/api/contact';
 
-var COLLECTIONS=[['activities','Activities',16],['anniversary','Anniversary',23],['baby','Baby',113],['bar-mitzvah','Bar Mitzvah',59],['bas-mitzvah','Bas Mitzvah',119],['birthday','Birthday',103],['congratulations','Congratulations',39],['corporate','Corporate',92],['engagement','Engagement',190],['jumbo-cookie','Jumbo Cookie',77],['miscellaneous','Miscellaneous',80],['proposal','Proposal',92],['upsherin','Upsherin',148]];
-var SEASONAL=[['chanukah','Chanukah',41],['holidays','Holidays',15],['purim','Purim',223],['rosh-hashana','Rosh Hashana',12],['sukkos','Sukkos',10]];
+var COLLECTIONS=[['anniversary','Anniversary',23],['baby','Baby',111],['bar-mitzvah','Bar Mitzvah',59],['bas-mitzvah','Bas Mitzvah',114],['birthday','Birthday',103],['congratulations','Congratulations',38],['corporate','Corporate',86],['engagement','Engagement',185],['jumbo-cookie','Jumbo Cookie',77],['miscellaneous','Miscellaneous',80],['proposal','Proposal',87],['upsherin','Upsherin',143]];
+var SEASONAL=[['chanukah','Chanukah',40],['holidays','Holidays',12],['purim','Purim',219],['rosh-hashana','Rosh Hashana',12],['shavuos','Shavuos',1],['sukkos','Sukkos',10],['thanksgiving','Thanksgiving',2]];
+/* the photos behind the "More fun cookie activities" link on the Activities page */
+var ACTGAL=[['activities','More fun cookie activities',16]];
+var GALS={c:COLLECTIONS,s:SEASONAL,a:ACTGAL};
+/* bump this whenever photos change so phones fetch the new pictures instead of cached ones */
+var PV='?v=20261208';
 var ACTS=[
-  {k:'decorate',t:'Decorating Cookies',img:'i/kits/01.jpg',p:"Our cookie decorating kits include everything you need to decorate cookies. Whether you're a beginner or an experienced decorator, our kits are perfect for all ages and skill levels. This is a great gift or activity to enjoy with your family and friends!",tip:'Try it: pipe some icing, then add sprinkles',c:['#FFFFFF','#F8AF9E','#AF5E4B','#6EC1E4'],n:['White icing','Peach icing','Terracotta icing','Blue icing']},
-  {k:'color',t:'Coloring Cookies',img:'i/kits/02.jpg',p:"Get creative with The Cookie Bar's color your own cookie kits! Using edible markers, you can color your own edible works of art. This is the perfect activity to do with family and friends. It's a fun way to get creative and enjoy delicious cookies at the same time!",tip:'Try it: pick a marker and color the flower',c:['#E5484D','#F5A524','#46A758','#3E63DD','#8E4EC6'],n:['Red marker','Orange marker','Green marker','Blue marker','Purple marker']},
-  {k:'paint',t:'Paint-Your-Own Cookies',img:'i/kits/03.jpg',p:"Have fun painting with The Cookie Bar’s paint-your-own cookies! Dip your brush in water, choose a color from the edible palette, and start painting!",tip:'Try it: choose a color and paint the rainbow',c:['#F06292','#FFC83D','#4FC3F7','#66BB6A','#BA68C8'],n:['Pink paint','Yellow paint','Blue paint','Green paint','Purple paint']},
-  {k:'pearls',t:'Edible Pearl Art Activity',img:'i/kits/04.jpg',p:"Add a little sparkle to your event with The Cookie Bar’s edible pearl decorating kits! With edible glue and an assortment of edible pearls, you can create your very own cookie masterpiece!",tip:'Try it: tap to place pearls on the heart',c:['#F3EFE8','#E3B94F','#F8AF9E','#8FC9E8'],n:['White pearls','Gold pearls','Peach pearls','Blue pearls']}
+  {k:'decorate',t:'Decorating Cookies',img:'i/kits/01.jpg'+PV,p:"Our cookie decorating kits include everything you need to decorate cookies. Whether you're a beginner or an experienced decorator, our kits are perfect for all ages and skill levels. This is a great gift or activity to enjoy with your family and friends!",tip:'Try it: pipe some icing, then add sprinkles',c:['#FFFFFF','#F8AF9E','#AF5E4B','#6EC1E4'],n:['White icing','Peach icing','Terracotta icing','Blue icing']},
+  {k:'color',t:'Coloring Cookies',img:'i/kits/02.jpg'+PV,p:"Get creative with The Cookie Bar's color your own cookie kits! Using edible markers, you can color your own edible works of art. This is the perfect activity to do with family and friends. It's a fun way to get creative and enjoy delicious cookies at the same time!",tip:'Try it: pick a marker and color the flower',c:['#E5484D','#F5A524','#46A758','#3E63DD','#8E4EC6'],n:['Red marker','Orange marker','Green marker','Blue marker','Purple marker']},
+  {k:'paint',t:'Paint-Your-Own Cookies',img:'i/kits/03.jpg'+PV,p:"Have fun painting with The Cookie Bar’s paint-your-own cookies! Dip your brush in water, choose a color from the edible palette, and start painting!",tip:'Try it: choose a color and paint the rainbow',c:['#F06292','#FFC83D','#4FC3F7','#66BB6A','#BA68C8'],n:['Pink paint','Yellow paint','Blue paint','Green paint','Purple paint']},
+  {k:'pearls',t:'Edible Pearl Art Activity',img:'i/kits/04.jpg'+PV,p:"Add a little sparkle to your event with The Cookie Bar’s edible pearl decorating kits! With edible glue and an assortment of edible pearls, you can create your very own cookie masterpiece!",tip:'Try it: tap to place pearls on the heart',c:['#F3EFE8','#E3B94F','#F8AF9E','#8FC9E8'],n:['White pearls','Gold pearls','Peach pearls','Blue pearls']}
 ];
 
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -299,7 +306,7 @@ var LB={}, pendingMsg='';
 function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function pad2(n){return (n<10?'0':'')+n;}
-function srcs(slug,n){var a=[];for(var i=1;i<=n;i++)a.push('i/'+slug+'/'+pad2(i)+'.jpg');return a;}
+function srcs(slug,n){var a=[];for(var i=1;i<=n;i++)a.push('i/'+slug+'/'+pad2(i)+'.jpg'+PV);return a;}
 function find(list,slug){for(var i=0;i<list.length;i++)if(list[i][0]===slug)return list[i];return null;}
 var ARROW='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 /* ---------- pages ---------- */
@@ -345,15 +352,16 @@ function pageHome(){
 
 function pageGrid(kind){
   var list=kind==='collections'?COLLECTIONS:SEASONAL, pre=kind==='collections'?'c':'s';
-  var tiles=list.map(function(c,i){return '<a class="tile tilt" href="#'+pre+'-'+c[0]+'"><img src="i/'+c[0]+'/01.jpg" alt=""'+(i>3?' loading="lazy"':'')+'><span class="tile-label"><b>'+c[1]+'</b><span>'+c[2]+' photos</span></span></a>';}).join('');
+  var tiles=list.map(function(c,i){return '<a class="tile tilt" href="#'+pre+'-'+c[0]+'"><img src="i/'+c[0]+'/01.jpg'+PV+'" alt=""'+(i>3?' loading="lazy"':'')+'><span class="tile-label"><b>'+c[1]+'</b><span>'+c[2]+(c[2]===1?' photo':' photos')+'</span></span></a>';}).join('');
   return '<section class="phead"><div class="wrap"><h1>'+(kind==='collections'?'Cookie Collections':'Seasonal')+'</h1></div></section>'+
     '<section><div class="wrap grid">'+tiles+'</div></section>';
 }
 
 function pageGallery(kind,c){
   var list=srcs(c[0],c[2]); LB.gal=list;
-  var parent=kind==='c'?['collections','Cookie Collections']:['seasonal','Seasonal'];
-  var thumbs=list.map(function(s,i){return '<button class="thumb" type="button" data-lb="gal" data-i="'+i+'" aria-label="Open '+c[1]+' photo '+(i+1)+'"><img src="'+s+'" alt="'+c[1]+' cookies, photo '+(i+1)+'"'+(i>5?' loading="lazy"':'')+'></button>';}).join('');
+  var parent=kind==='c'?['collections','Cookie Collections']:kind==='a'?['activities','Activities']:['seasonal','Seasonal'];
+  var lab=kind==='a'?'cookie activity':c[1], alt=kind==='a'?'Cookie activity':c[1]+' cookies';
+  var thumbs=list.map(function(s,i){return '<button class="thumb" type="button" data-lb="gal" data-i="'+i+'" aria-label="Open '+lab+' photo '+(i+1)+'"><img src="'+s+'" alt="'+alt+', photo '+(i+1)+'"'+(i>5?' loading="lazy"':'')+'></button>';}).join('');
   return '<section class="phead"><div class="wrap"><a class="back" href="#'+parent[0]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'+parent[1]+'</a><h1>'+c[1]+'</h1></div></section>'+
     '<section><div class="wrap thumbs">'+thumbs+'</div></section>'+
     '<section class="cta"><div class="wrap"><h2>See something you love?</h2><p>Orders are placed by phone or email, not through the site.</p><div class="btns"><a class="btn alt" href="#contact">Contact us</a></div></div></section>';
@@ -371,11 +379,11 @@ function pageActivities(){
       '</div></div></section>';
   }).join('');
   return '<section class="phead tight"><div class="wrap"><h1>Activities</h1><p class="lead">Try every activity right here on our website</p></div></section>'+secs+
-    '<section class="cta"><div class="wrap"><h2>Want an activity for your event?</h2><div class="btns"><a class="btn alt" href="#contact">Contact us</a></div></div></section>';
+    '<section class="cta"><div class="wrap"><h2><a href="#a-activities">More fun cookie activities</a></h2><div class="btns"><a class="btn alt" href="#a-activities">See the photos '+ARROW+'</a></div></div></section>';
 }
 
 function pagePrints(){
-  var list=srcs('edible-prints',13); LB.prints=list;
+  var list=srcs('edible-prints',12); LB.prints=list;
   var thumbs=list.map(function(s,i){return '<button class="thumb" type="button" data-lb="prints" data-i="'+i+'" aria-label="Open customer sample '+(i+1)+'"><img src="'+s+'" alt="Customer creation made with an edible print, sample '+(i+1)+'" loading="lazy"></button>';}).join('');
   return '<section class="phead"><div class="wrap"><div><h1>Edible Prints</h1>'+
     '<p class="lead">Send in your high quality PDF file, and we’ll print it for just $12 per sheet on edible frosting sheets!</p>'+
@@ -435,8 +443,9 @@ function pageKosher(){
 var ROUTES={home:pageHome,collections:function(){return pageGrid('collections');},seasonal:function(){return pageGrid('seasonal');},activities:pageActivities,'edible-prints':pagePrints,pricing:pagePricing,contact:pageContact,kosher:pageKosher};
 function route(){
   var h=(location.hash||'').replace(/^#/,'')||'home', active=h, html;
-  var m=/^([cs])-(.+)$/.exec(h), cat=m&&find(m[1]==='c'?COLLECTIONS:SEASONAL,m[2]);
-  if(cat){html=pageGallery(m[1],cat);active=m[1]==='c'?'collections':'seasonal';}
+  if(h==='c-activities'){location.replace('#a-activities');return;}   /* the Activities photos used to sit under Cookie Collections */
+  var m=/^([csa])-(.+)$/.exec(h), cat=m&&find(GALS[m[1]],m[2]);
+  if(cat){html=pageGallery(m[1],cat);active=m[1]==='c'?'collections':m[1]==='a'?'activities':'seasonal';}
   else{if(!ROUTES[h]){h='home';active='home';}html=ROUTES[h]();}
   main.innerHTML=html;
   var T={collections:'Cookie Collections',seasonal:'Seasonal Cookies',activities:'Cookie Activities','edible-prints':'Edible Prints',pricing:'Pricing',contact:'Contact Us',kosher:'Kosher Certification'};
